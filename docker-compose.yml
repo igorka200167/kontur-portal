@@ -1,0 +1,15 @@
+services:
+  portal:
+    build: .
+    container_name: kontur-portal
+    ports:
+      - "8790:8790"
+    environment:
+      # Учебный пароль нужен только при первом запуске (пустая БД).
+      # Задайте его в файле .env рядом с docker-compose.yml или через -e.
+      CONTOUR_PASSWORD: ${CONTOUR_PASSWORD:-}
+    volumes:
+      # Существующая база portal.sqlite3: сервер не запросит пароль
+      # (интерактивный ввод в контейнере невозможен), данные сохраняются.
+      - ./runtime:/app/runtime
+    restart: unless-stopped
